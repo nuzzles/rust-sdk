@@ -15,16 +15,31 @@ A client that communicates with a Git-related MCP server using standard input/ou
 ### Streamable HTTP Client (`streamable_http.rs`)
 
 A client that communicates with an MCP server using HTTP streaming transport.
-- Connects to an MCP server running at `http://localhost:8000`
+
+- Connects to an MCP server running at `http://localhost:8000/mcp`
+- Retrieves server information and lists the available tools
+- Calls the `increment` tool
 
 ### Modern Subscription Client (`subscriptions_streamhttp.rs`)
 
-Uses modern discovery and `subscriptions/listen`, prints the accepted filter,
-and consumes tagged notifications until graceful closure or cancellation.
+This client uses modern discovery and `subscriptions/listen` to subscribe to
+`notifications/tools/list_changed` at `http://127.0.0.1:8000/mcp`.
 
-- Run with `cargo run -p mcp-client-examples --example clients_subscriptions_streamhttp`
-- Retrieves server information and list of available tools
-- Calls a tool named "increment"
+From the repository root, start the subscription server:
+
+```sh
+cargo run -p mcp-server-examples --example servers_subscriptions_streamhttp
+```
+
+In a second terminal, run the client:
+
+```sh
+cargo run -p mcp-client-examples --example clients_subscriptions_streamhttp
+```
+
+The client prints the accepted filter, then a tool-list change notification
+about every two seconds. Press Ctrl-C in the client terminal to cancel the
+subscription, then Ctrl-C in the server terminal to stop the server.
 
 ### Full-Featured Standard I/O Client (`everything_stdio.rs`)
 
